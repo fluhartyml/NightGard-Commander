@@ -23,7 +23,9 @@ done
 
 # ⚠️ PROVE THEY RUN. Installing a hook and never firing it is how the first version of
 # this went unnoticed through twelve commits. Do not report success on a copy alone.
-"$ROOT/.git/hooks/post-commit" || { echo "post-commit INSTALLED BUT FAILED TO RUN" >&2; exit 1; }
+# 2026 NOV 24 — post-commit also pushes to GitHub. The verify run must not push;
+# GROK_NO_PUSH=1 skips that step so install never publishes a branch.
+GROK_NO_PUSH=1 "$ROOT/.git/hooks/post-commit" || { echo "post-commit INSTALLED BUT FAILED TO RUN" >&2; exit 1; }
 "$ROOT/.git/hooks/post-merge"  || { echo "post-merge INSTALLED BUT FAILED TO RUN"  >&2; exit 1; }
 
 # post-checkout takes three arguments and must act on ONLY the third being 1. Test it
